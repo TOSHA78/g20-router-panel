@@ -2,17 +2,42 @@ function showFatal(msg){ try { var a=document.getElementById("app"); a.innerHTML
 window.onerror = function(m, src, line, col){ showFatal(m+" @"+line+":"+col); return true; };
 function boot(){
 
-const PANEL_VER = "v5 · 17.10 13:50";
+const PANEL_VER = "v6 · 2.12 12:20";
 const tg = window.Telegram && Telegram.WebApp; if (tg) { tg.ready(); tg.expand(); }
 const NODES = {auto:["🇪🇺","Автовыбор провайдера"],pl:["🇵🇱","Польша"],gb:["🇬🇧","Англия"],nl:["🇳🇱","Нидерланды"],ru:["🇷🇺","Санкт-Петербург"],nskru:["🇷🇺","Новосибирск"],fr:["🇫🇷","Франция"],ee:["🇪🇪","Эстония"],se:["🇸🇪","Швеция"],de:["🇩🇪","Германия"],nyus:["🇺🇸","США"],by:["🇧🇾","Беларусь"],kz:["🇰🇿","Казахстан"],am:["🇦🇲","Армения"],mx:["🇲🇽","Мексика"],bg:["🇧🇬","Болгария"],cz:["🇨🇿","Чехия"],sg:["🇸🇬","Сингапур"],"br-rul":["📶","Обход БС #12"],"br-rub":["📶","Обход БС #13"],"rev-ru":["🇷🇺","Из-за рубежа"],"tg-nl":["✈️","Сервер для TG"]};
 const BANDS = {l2:"g20 · 2.4", l5:"g20 · 5", g:"Гости", h:"Умный дом"};
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function b64bytes(h) {
+  h = decodeURIComponent(h).replace(/-/g,"+").replace(/_/g,"/").replace(/\s/g,"");
+  while (h.length % 4) h += "=";
+  const bin = atob(h);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes;
+}
+function bytesToStr(bytes) {
+  try { return new TextDecoder().decode(bytes); } catch (e) {
+    let s = "";
+    for (let i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+    return decodeURIComponent(escape(s));
+  }
+}
+function normalize(o) {
+  if (o && o.v >= 3 && o.n && o.n.length && typeof o.n[0][0] === "number") {
+    o.n = o.n.map(function (x, i) { return ["main-" + (i + 1) + "-out", x[1], x[0]]; });
+  }
+  return o;
+}
 function b64json(h) {
-  try { h = decodeURIComponent(h).replace(/-/g,"+").replace(/_/g,"/").replace(/\s/g,""); while (h.length % 4) h += "=";
-    const bin = atob(h); let txt;
-    try { txt = new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))); } catch (e2) { txt = decodeURIComponent(escape(bin)); }
-    const o = JSON.parse(txt);
-    return (o && typeof o === "object" && "ts" in o) ? o : null; } catch (e) { return null; }
+  try {
+    let bytes = b64bytes(h);
+    if (bytes.length >= 2 && bytes[0] === 0x1f && bytes[1] === 0x8b) {
+      if (!(window.pako && pako.ungzip)) return null;
+      bytes = pako.ungzip(bytes);
+    }
+    const o = JSON.parse(bytesToStr(bytes));
+    return (o && typeof o === "object" && "ts" in o) ? normalize(o) : null;
+  } catch (e) { return null; }
 }
 function decode() {
   const cands = [];
@@ -31,7 +56,20 @@ function send(obj) {
   okHap(); tg.sendData(JSON.stringify(obj));  // closes the Mini App; bot replies in chat
 }
 function confirmDo(text, obj) { hap("medium"); if (tg && tg.showConfirm) tg.showConfirm(text, ok => ok && send(obj)); else if (confirm(text)) send(obj); }
-const nodeLabel = cc => NODES[cc] || ["🌐", cc || "?"];
+function nodeLabel(cc) {
+  if (NODES[cc]) return NODES[cc];
+  if (!cc) return ["🌐", "?"];
+  const s = String(cc);
+  // Flag emoji is two regional-indicator symbols (4 UTF-16 code units)
+  if (s.charCodeAt(0) === 0xD83C && s.charCodeAt(1) >= 0xDDE6 && s.charCodeAt(1) <= 0xDDFF
+      && s.charCodeAt(2) === 0xD83C && s.charCodeAt(3) >= 0xDDE6 && s.charCodeAt(3) <= 0xDDFF) {
+    const rest = s.slice(4).trim();
+    return [s.slice(0, 4), rest || s.slice(0, 4)];
+  }
+  const i = s.indexOf(" ");
+  if (i > 0 && i <= 8) return [s.slice(0, i), s.slice(i + 1)];
+  return ["🌐", s];
+}
 function devOnline(){ return (S.c||[]).filter(d => Array.isArray(d) && d.length>=5 ? (d[4]&1) : true).length; }
 function pingCls(p){ return p<=0 ? "bad" : p<220 ? "ok" : p<400 ? "mid" : "bad"; }
 function render() {
@@ -69,16 +107,24 @@ function render() {
     <div class="row"><span class="ic">🚫</span><div class="t">Блокировка рекламы<div class="s">AdGuard Home</div></div><span class="s">${S.a?"работает":"выключена"}</span></div>
   </div>`;
   if (S.vpn && S.n && S.n.length) {
-    h += `<h2>Сервер VPN</h2><div class="card">`;
+    h += `<h2>Сервер VPN · ${S.n.length}</h2><div class="card">`;
     const ap = byTag[S.auto] ? byTag[S.auto][2] : 0;
     h += `<div class="row srv ${S.sel==="AUTO"?"on":""}" data-t="AUTO"><span class="chk">${S.sel==="AUTO"?"✓":""}</span><span class="ic">⚡</span>
       <div class="t">Авто (лучший)<div class="s">сейчас: ${esc(nodeLabel(autoCC).join(" "))}</div></div><span class="ping ${pingCls(ap)}">${ap>0?ap+" мс":""}</span></div>`;
-    for (const [tag, cc, p] of S.n) {
+    const rows = S.n.slice().sort(function(a, b) {
+      const pa = a[2] | 0, pb = b[2] | 0;
+      if (pa > 0 && pb <= 0) return -1;
+      if (pb > 0 && pa <= 0) return 1;
+      if (pa > 0 && pb > 0) return pa - pb;
+      return 0;
+    });
+    for (const [tag, cc, p] of rows) {
       const [fl, nm] = nodeLabel(cc), on = S.sel === tag;
       h += `<div class="row srv ${on?"on":""} ${p>0?"":"dead"}" data-t="${esc(tag)}"><span class="chk">${on?"✓":""}</span><span class="ic">${fl}</span>
         <div class="t">${esc(nm)}</div><span class="ping ${pingCls(p)}">${p>0?p+" мс":"нет связи"}</span></div>`;
     }
     h += `</div>`;
+    h += `<button class="btn" id="ping">🏓 Проверить пинг</button><button class="btn" id="sub">🔄 Обновить подписку</button>`;
   }
   const NETS = [["m","🏠 Основная сеть · g20"],["g","👥 Гостевая · g20-guest"],["h","💡 Умный дом · g20-home"]];
   const subnet = {m:"192.168.1.", g:"192.168.2.", h:"192.168.3."};
@@ -109,6 +155,10 @@ function render() {
   document.getElementById("vpn").onchange = e => { hap(); e.target.checked ? send({a:"vpn",v:1}) : confirmDo("Выключить VPN? Заблокированные сайты перестанут открываться.", {a:"vpn",v:0}) || (e.target.checked = true); };
   document.getElementById("guest").onchange = e => { hap(); send({a:"guest",v:e.target.checked?1:0}); };
   document.getElementById("refresh").onclick = () => { hap(); send({a:"refresh"}); };
+  const pingBtn = document.getElementById("ping");
+  if (pingBtn) pingBtn.onclick = () => { hap(); send({a:"ping"}); };
+  const subBtn = document.getElementById("sub");
+  if (subBtn) subBtn.onclick = () => confirmDo("Обновить список серверов из подписки? VPN на пару секунд перезапустится.", {a:"sub"});
   document.getElementById("speed").onclick = () => { hap(); send({a:"speed"}); };
   document.getElementById("report").onclick = () => { hap(); send({a:"report"}); };
   document.querySelectorAll(".dev").forEach(el => el.onclick = () => { hap(); const e = document.getElementById("ed-"+el.dataset.m); e && e.classList.toggle("open"); });
