@@ -186,8 +186,8 @@ function boostLeft() { const b = S.bo || [0, 0]; if (!b[1]) return 0; return Mat
 function fmtMin(m) { return m >= 60 ? (Math.floor(m / 60) + " ч" + (m % 60 ? " " + (m % 60) + " мин" : "")) : m + " мин"; }
 function boostCard() {
   const b = S.bo || [0, 0, 0, 0, 0], on = b[0], n = (S.d || []).filter(d => d[3] & 8).length || b[4];
-  const sub = on ? ("включён · " + (b[1] ? "осталось " + fmtMin(boostLeft()) : "пока не выключишь") + " · остальным " + b[2] + "↓ / " + b[3] + "↑ Мбит/с")
-    : "приоритет твоим устройствам, остальным урезается скорость";
+  const sub = on ? ((b[1] ? "осталось " + fmtMin(boostLeft()) : "пока не выключишь") + " · остальным " + b[2] + "↓ " + b[3] + "↑")
+    : "приоритет твоим, остальным урезается";
   return '<h3>Буст</h3><div class="glass grp">' +
     '<div class="row"><div class="ico bg-' + (on ? "orange" : "gray") + '">' + ic("rocket") + '</div><div class="t"><b>Буст интернета</b><i>' + sub + '</i></div>' + sw(on, "bst") + '</div>' +
     row("laptop", "indigo", "Мои устройства", n + " с приоритетом", chev(), 'data-a="bmine"') + '</div>' +
