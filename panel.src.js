@@ -1,7 +1,7 @@
 function showFatal(msg){ try { var a=document.getElementById("view"); a.innerHTML='<div class="err"><div class="big0">⚠️</div><p><b>Ошибка панели</b></p><p style="font-size:12px;word-break:break-word">'+String(msg).replace(/[<>&]/g,"")+'</p><p>Отправьте боту /panel</p></div>'; } catch(e){} }
 window.onerror = function(m, src, line, col){ showFatal(m+" @"+line+":"+col); return true; };
 function boot(){
-const PANEL_VER = "v8 · 2.12";
+const PANEL_VER = "v9 · 4.12";
 //NAMES//
 const tg = window.Telegram && Telegram.WebApp;
 const QS = (function(){ try { return new URLSearchParams(location.search); } catch(e){ return { get:function(){return null;} }; } })();
@@ -94,6 +94,7 @@ const P = {
  server:'<rect x="3.500" y="4" width="17" height="6.500" rx="2"/><rect x="3.500" y="13.500" width="17" height="6.500" rx="2"/><path d="M7 7.250h.01M7 16.750h.01"/>',
  gauge:'<path d="M4.500 17a8.500 8.500 0 1 1 15 0"/><path d="m12 13 4-5"/>',
  pencil:'<path d="M4 20l1-4 11-11 3 3L8 19z"/>',
+ rocket:'<path d="M12 3c3.500 2 5.500 5.500 5.500 9.500L12 19l-5.500-6.500C6.500 8.500 8.500 5 12 3z"/><circle cx="12" cy="10.500" r="1.800"/><path d="M6.500 14 4 16.500l2.500.5M17.500 14l2.500 2.500-2.500.5M10 20.500l2 1.500 2-1.500"/>',
  world:'<circle cx="12" cy="12" r="9"/><path d="M3.500 9h17M3.500 15h17M12 3c2.500 3 2.500 15 0 18M12 3c-2.500 3-2.500 15 0 18"/>'
 };
 const ic = (n, cls) => '<svg class="i ' + (cls || "") + '" viewBox="0 0 24 24">' + P[n] + '</svg>';
@@ -119,6 +120,7 @@ const agoTxt = ago < 90 ? "только что" : ago < 3600 ? Math.round(ago / 
 const byTag = {}; if (S) S.srv.forEach(x => byTag[x.tag] = x);
 const aliveN = S ? S.srv.filter(x => x.p > 0).length : 0;
 /* ---------- state ---------- */
+let boostMin = 60, mineSel = null;
 let tab = QS.get("tab") || "home", chartMode = "d", srvSort = "ping", devFilter = "on";
 function curServer() {
   if (!S.vpn) return null;
@@ -180,6 +182,17 @@ function topCard() {
     h += '<div class="row">' + tile(di[0], di[1]) + '<div class="t"><b>' + esc(d ? devName(d) : ipF(x[0])) + '</b><div class="bar-h"><i style="width:' + w + '%"></i></div></div><div class="r">' + fmtMB(x[1]) + '</div></div>'; });
   return h + '</div><div class="foot">По активным соединениям прямо сейчас: это не суммарный расход за день.</div>';
 }
+function boostLeft() { const b = S.bo || [0, 0]; if (!b[1]) return 0; return Math.max(1, Math.ceil((b[1] * 1000 - Date.now()) / 60000)); }
+function fmtMin(m) { return m >= 60 ? (Math.floor(m / 60) + " ч" + (m % 60 ? " " + (m % 60) + " мин" : "")) : m + " мин"; }
+function boostCard() {
+  const b = S.bo || [0, 0, 0, 0, 0], on = b[0], n = (S.d || []).filter(d => d[3] & 8).length || b[4];
+  const sub = on ? ("включён · " + (b[1] ? "осталось " + fmtMin(boostLeft()) : "пока не выключишь") + " · остальным " + b[2] + "↓ / " + b[3] + "↑ Мбит/с")
+    : "приоритет твоим устройствам, остальным урезается скорость";
+  return '<h3>Буст</h3><div class="glass grp">' +
+    '<div class="row"><div class="ico bg-' + (on ? "orange" : "gray") + '">' + ic("rocket") + '</div><div class="t"><b>Буст интернета</b><i>' + sub + '</i></div>' + sw(on, "bst") + '</div>' +
+    row("laptop", "indigo", "Мои устройства", n + " с приоритетом", chev(), 'data-a="bmine"') + '</div>' +
+    '<div class="foot">Пока буст включён, остальные устройства в основной сети получают ~15% от скорости, а ты — всё остальное. Выключается кнопкой или по таймеру.</div>';
+}
 function screenHome() {
   const cs = curServer(), on = S.vpn, on1 = S.d.filter(d => d[3] & 1).length + (S.co ? 0 : 0);
   const lab = cs ? nodeLabel(cs.name) : null;
@@ -189,6 +202,7 @@ function screenHome() {
     '<div style="flex:1;min-width:0"><div class="big">' + (on ? "VPN включён" : "VPN выключен") + '</div><div class="sm">' +
     (on ? (S.selTag === "AUTO" ? "Авто → " : "") + (lab ? lab[0] + " " + esc(lab[1]) : "") : "весь трафик напрямую") + '</div></div>' + sw(on, "vpn") + '</div>' +
     '<div class="pills"><div class="pill"><b>' + (on1 + (S.co ? 0 : 0)) + '</b><span>устройств онлайн</span></div><div class="pill"><b>' + esc(String(S.up).replace(" days", " дн").replace(" day", " дн")) + '</b><span>аптайм</span></div><div class="pill"><b>' + esc(S.ld) + '</b><span>нагрузка · ' + esc(memTxt(S.m)) + '</span></div></div></div>';
+  h += boostCard();
   h += '<h3>Быстрые действия</h3><div class="btns">' +
     '<button class="btn" data-a="speed"><div class="ico bg-orange">' + ic("gauge") + '</div>Скорость</button>' +
     '<button class="btn" data-a="ping"><div class="ico bg-green">' + ic("wave") + '</div>Пинг</button>' +
@@ -310,6 +324,19 @@ function devSheet(i) {
     row("pencil", "gray", "Переименовать", "", chev(), 'data-a="rn" data-i="' + i + '"') + '</div>' +
     '<div class="sh-b" style="margin-top:14px"><button data-a="close">Закрыть</button></div>');
 }
+function boostSheet() {
+  const b = S.bo || [0, 0, 0, 0, 0], opts = [[30, "30 мин"], [60, "1 час"], [120, "2 часа"], [0, "Пока не выключу"]];
+  openSheet('<div class="grab"></div><div class="sh-t">Включить буст</div><div class="sh-s">Остальным устройствам ограничу скорость до ' + b[2] + '↓ / ' + b[3] + '↑ Мбит/с, твоим — приоритет и всё остальное</div>' +
+    '<div class="seg" style="margin:0 0 14px;flex-wrap:wrap">' + opts.map(o => '<button data-a="bd" data-v="' + o[0] + '" class="' + (boostMin === o[0] ? "on" : "") + '">' + o[1] + '</button>').join("") + '</div>' +
+    '<div class="sh-b"><button data-a="close">Отмена</button><button class="p" data-a="bgo">Включить</button></div>');
+}
+function mineSheet() {
+  if (!mineSel) { mineSel = {}; S.d.forEach(d => { mineSel[d[2]] = !!(d[3] & 8); }); }
+  const list = S.d;
+  openSheet('<div class="grab"></div><div class="sh-t">Мои устройства</div><div class="sh-s">Им буст даёт приоритет. Остальным скорость урезается</div><div class="glass grp" style="box-shadow:none;max-height:46vh;overflow:auto">' +
+    list.map((d, i) => { const di = devIcon(d); return '<div class="row tap" data-a="bm" data-m="' + d[2] + '" style="' + (d[3] & 1 ? "" : "opacity:.6") + '">' + tile(di[0], di[1]) + '<div class="t"><b>' + esc(devName(d)) + '</b><i>' + ipF(d[1]) + (d[3] & 1 ? "" : " · не в сети") + '</i></div>' + sw(mineSel[d[2]], "bm", 'data-m="' + d[2] + '"') + '</div>'; }).join("") +
+    '</div><div class="sh-b" style="margin-top:14px"><button data-a="close">Отмена</button><button class="p" data-a="bsave">Сохранить</button></div>');
+}
 function qrSVG(text) {
   const q = qrcode(0, "M"); q.addData(text); q.make();
   const n = q.getModuleCount(), m = 2; let p = "";
@@ -341,6 +368,13 @@ document.addEventListener("click", function (e) {
     case "refresh": hap(); send({ a: "refresh" }); break;
     case "vr": confirmBox("Перезапустить VPN?", "Связь через VPN пропадёт примерно на 15 секунд.", "Перезапустить", { a: "vrestart" }, true); break;
     case "rb": confirmBox("Перезагрузить роутер?", "Интернет и Wi‑Fi пропадут примерно на 2 минуты.", "Перезагрузить", { a: "reboot" }, true); break;
+    case "bst": hap("medium"); if (S.bo && S.bo[0]) send({ a: "bst", v: 0 }); else boostSheet(); break;
+    case "bd": boostMin = +v; sel(); boostSheet(); break;
+    case "bgo": closeSheet(); send({ a: "bst", v: 1, t: boostMin }); break;
+    case "bmine": hap(); mineSel = null; mineSheet(); break;
+    case "bm": { const m = el.dataset.m; mineSel[m] = !mineSel[m]; sel(); const row = el.classList.contains("row") ? el : el.closest(".row"); const s = row && row.querySelector(".sw"); if (s) s.classList.toggle("on", mineSel[m]); break; }
+    case "bsave": { const add = [], del = []; S.d.forEach(d => { const was = !!(d[3] & 8), now = !!mineSel[d[2]]; if (now && !was) add.push(d[2]); if (!now && was) del.push(d[2]); });
+      closeSheet(); if (!add.length && !del.length) break; send({ a: "bmine", add: add.join(","), del: del.join(",") }); break; }
     case "agh": hap(); send({ a: "agh", v: (S.ag && S.ag[0]) ? 0 : 1 }); break;
     case "guest": hap(); send({ a: "guest", v: S.g ? 0 : 1 }); break;
     case "qrask": hap(); send({ a: "qr" }); break;
@@ -359,6 +393,8 @@ document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target &&
 render();
 if (QS.get("sheet") === "dev" && S) devSheet(+QS.get("i") || 0);
 if (QS.get("sheet") === "qr" && QR) qrSheet();
+if (QS.get("sheet") === "boost" && S) boostSheet();
+if (QS.get("sheet") === "mine" && S) mineSheet();
 if (QS.get("sheet") === "confirm" && S) confirmBox("Выключить VPN?", "Весь трафик пойдёт напрямую, без обхода блокировок. Приложение закроется.", "Выключить", { a: "vpn", v: 0 }, true);
 }
 try { boot(); } catch (e) { showFatal((e && e.message) + (e && e.stack ? " | " + String(e.stack).slice(0, 300) : "")); }

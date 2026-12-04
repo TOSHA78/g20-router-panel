@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>Роутер g20</title>
-<script src="tg.js?v=8"></script>
+<script src="tg.js?v=9"></script>
 <style>
 :root{
   --bg:#f2f2f7;--bg2:#e9e9f0;--glass:rgba(255,255,255,.66);--glass2:rgba(255,255,255,.82);--gb:rgba(255,255,255,.7);--spec:rgba(255,255,255,.9);
@@ -2460,7 +2460,7 @@ window.onerror = function(m, src, line, col) {
   return true;
 };
 function boot() {
-  const PANEL_VER = "v8 \xB7 2.12";
+  const PANEL_VER = "v9 \xB7 4.12";
   const T = ["\u{1F1F5}\u{1F1F1} \u041F\u043E\u043B\u044C\u0448\u0430", "\u{1F1F5}\u{1F1F1} \u041F\u043E\u043B\u044C\u0448\u0430 \u1D3F\u1D41", "\u{1F1F5}\u{1F1F1} \u041F\u043E\u043B\u044C\u0448\u0430 \u1D3F\u1D41\xB2", "\u{1F1EC}\u{1F1E7} \u0410\u043D\u0433\u043B\u0438\u044F", "\u{1F1EC}\u{1F1E7} \u0410\u043D\u0433\u043B\u0438\u044F \u1D3F\u1D41", "\u{1F1EC}\u{1F1E7} \u0410\u043D\u0433\u043B\u0438\u044F \u1D3F\u1D41\xB2", "\u{1F1E9}\u{1F1EA} \u0413\u0435\u0440\u043C\u0430\u043D\u0438\u044F", "\u{1F1E9}\u{1F1EA} \u0413\u0435\u0440\u043C\u0430\u043D\u0438\u044F \u1D3F\u1D41", "\u{1F1E9}\u{1F1EA} \u0413\u0435\u0440\u043C\u0430\u043D\u0438\u044F \u1D3F\u1D41\xB2", "\u{1F1EA}\u{1F1EA} \u{1F3AE} \u042D\u0441\u0442\u043E\u043D\u0438\u044F", "\u{1F1EA}\u{1F1EA} \u042D\u0441\u0442\u043E\u043D\u0438\u044F \u1D3F\u1D41", "\u{1F1EA}\u{1F1EA} \u042D\u0441\u0442\u043E\u043D\u0438\u044F \u1D3F\u1D41\xB2", "\u{1F1F8}\u{1F1EA} \u{1F3AE} \u0428\u0432\u0435\u0446\u0438\u044F", "\u{1F1F8}\u{1F1EA} \u0428\u0432\u0435\u0446\u0438\u044F \u1D3F\u1D41", "\u{1F1F8}\u{1F1EA} \u0428\u0432\u0435\u0446\u0438\u044F \u1D3F\u1D41\xB2", "\u{1F1F3}\u{1F1F1} \u041D\u0438\u0434\u0435\u0440\u043Ba\u043D\u0434\u044B", "\u{1F1F3}\u{1F1F1} \u041D\u0438\u0434\u0435\u0440\u043Ba\u043D\u0434\u044B \u1D3F\u1D41", "\u{1F1F3}\u{1F1F1} \u041D\u0438\u0434\u0435\u0440\u043Ba\u043D\u0434\u044B \u1D3F\u1D41\xB2", "\u{1F1F7}\u{1F1FA} \u041D\u043E\u0432\u043E\u0441\u0438\u0431\u0438\u0440\u0441\u043A (YT \u0431\u0435\u0437 \u0440\u0435\u043A\u043B\u0430\u043C\u044B)", "\u{1F1EB}\u{1F1F7} \u0424\u0440\u0430\u043D\u0446\u0438\u044F", "\u{1F1EB}\u{1F1F7} \u0424\u0440\u0430\u043D\u0446\u0438\u044F \u1D3F\u1D41", "\u{1F1EB}\u{1F1F7} \u0424\u0440\u0430\u043D\u0446\u0438\u044F \u1D3F\u1D41\xB2", "\u{1F1EE}\u{1F1F3} \u0418\u043D\u0434\u0438\u044F", "\u{1F1EE}\u{1F1F3} \u0418\u043D\u0434\u0438\u044F \u1D3F\u1D41", "\u{1F1EE}\u{1F1F3} \u0418\u043D\u0434\u0438\u044F \u1D3F\u1D41\xB2", "\u{1F1FA}\u{1F1F8} \u0421\u0428\u0410 (\u041D\u044C\u044E-\u0419\u043E\u0440\u043A)", "\u{1F1FA}\u{1F1F8} \u0421\u0428\u0410 (\u041D\u044C\u044E-\u0419\u043E\u0440\u043A) \u1D3F\u1D41", "\u{1F1FA}\u{1F1F8} \u0421\u0428\u0410 (\u041D\u044C\u044E-\u0419\u043E\u0440\u043A) \u1D3F\u1D41\xB2", "\u{1F1E7}\u{1F1FE} \u0411\u0435\u043B\u0430\u0440\u0443\u0441\u044C", "\u{1F1E7}\u{1F1FE} \u0411\u0435\u043B\u0430\u0440\u0443\u0441\u044C \u1D3F\u1D41", "\u{1F1E7}\u{1F1FE} \u0411\u0435\u043B\u0430\u0440\u0443\u0441\u044C \u1D3F\u1D41\xB2", "\u{1F1F0}\u{1F1FF} \u041A\u0430\u0437\u0430\u0445\u0441\u0442\u0430\u043D", "\u{1F1F0}\u{1F1FF} \u041A\u0430\u0437\u0430\u0445\u0441\u0442\u0430\u043D \u1D3F\u1D41", "\u{1F1F0}\u{1F1FF} \u041A\u0430\u0437\u0430\u0445\u0441\u0442\u0430\u043D \u1D3F\u1D41\xB2", "\u{1F1E6}\u{1F1F2} \u0410\u0440\u043C\u0435\u043D\u0438\u044F", "\u{1F1E6}\u{1F1F2} \u0410\u0440\u043C\u0435\u043D\u0438\u044F \u1D3F\u1D41", "\u{1F1E6}\u{1F1F2} \u0410\u0440\u043C\u0435\u043D\u0438\u044F \u1D3F\u1D41\xB2", "\u{1F1F2}\u{1F1FD} \u041C\u0435\u043A\u0441\u0438\u043A\u0430", "\u{1F1F2}\u{1F1FD} \u041C\u0435\u043A\u0441\u0438\u043A\u0430 \u1D3F\u1D41", "\u{1F1F2}\u{1F1FD} \u041C\u0435\u043A\u0441\u0438\u043A\u0430 \u1D3F\u1D41\xB2", "\u{1F1E7}\u{1F1EC} \u0411\u043E\u043B\u0433\u0430\u0440\u0438\u044F", "\u{1F1E7}\u{1F1EC} \u0411\u043E\u043B\u0433\u0430\u0440\u0438\u044F \u1D3F\u1D41", "\u{1F1E7}\u{1F1EC} \u0411\u043E\u043B\u0433\u0430\u0440\u0438\u044F \u1D3F\u1D41\xB2", "\u{1F1E8}\u{1F1FF} \u0427\u0435\u0445\u0438\u044F", "\u{1F1E8}\u{1F1FF} \u0427\u0435\u0445\u0438\u044F \u1D3F\u1D41", "\u{1F1E8}\u{1F1FF} \u0427\u0435\u0445\u0438\u044F \u1D3F\u1D41\xB2", "\u{1F1F8}\u{1F1EC} \u0421\u0438\u043D\u0433\u0430\u043F\u0443\u0440", "\u{1F1F8}\u{1F1EC} \u0421\u0438\u043D\u0433\u0430\u043F\u0443\u0440 \u1D3F\u1D41", "\u{1F1F8}\u{1F1EC} \u0421\u0438\u043D\u0433\u0430\u043F\u0443\u0440 \u1D3F\u1D41\xB2", "\u{1F1F8}\u{1F1F4} \u{1F4F6} \u041E\u0431\u0445\u043E\u0434 \u0411\u0421 #12", "\u{1F1F8}\u{1F1F4} \u{1F4F6} \u041E\u0431\u0445\u043E\u0434 \u0411\u0421 #13", "\u{1F1F7}\u{1F1FA} \u0418\u0437-\u0437\u0430 \u0440\u0443\u0431\u0435\u0436\u0430 (\u0440\u043E\u0441. \u0441\u0435\u0440\u0432\u0438\u0441\u044B)", "\u{1F1EB}\u{1F1F2} \u2708\uFE0F \u0411\u0435\u0441\u043F\u043B\u0430\u0442\u043D\u044B\u0439 TG"];
   const tg = window.Telegram && Telegram.WebApp;
   const QS = function() {
@@ -2635,6 +2635,7 @@ function boot() {
     server: '<rect x="3.500" y="4" width="17" height="6.500" rx="2"/><rect x="3.500" y="13.500" width="17" height="6.500" rx="2"/><path d="M7 7.250h.01M7 16.750h.01"/>',
     gauge: '<path d="M4.500 17a8.500 8.500 0 1 1 15 0"/><path d="m12 13 4-5"/>',
     pencil: '<path d="M4 20l1-4 11-11 3 3L8 19z"/>',
+    rocket: '<path d="M12 3c3.500 2 5.500 5.500 5.500 9.500L12 19l-5.500-6.500C6.500 8.500 8.500 5 12 3z"/><circle cx="12" cy="10.500" r="1.800"/><path d="M6.500 14 4 16.500l2.500.5M17.500 14l2.500 2.500-2.500.5M10 20.500l2 1.500 2-1.500"/>',
     world: '<circle cx="12" cy="12" r="9"/><path d="M3.500 9h17M3.500 15h17M12 3c2.500 3 2.500 15 0 18M12 3c-2.500 3-2.500 15 0 18"/>'
   };
   const ic = (n, cls) => '<svg class="i ' + (cls || "") + '" viewBox="0 0 24 24">' + P[n] + "</svg>";
@@ -2660,6 +2661,7 @@ function boot() {
   const byTag = {};
   if (S) S.srv.forEach((x) => byTag[x.tag] = x);
   const aliveN = S ? S.srv.filter((x) => x.p > 0).length : 0;
+  let boostMin = 60, mineSel = null;
   let tab = QS.get("tab") || "home", chartMode = "d", srvSort = "ping", devFilter = "on";
   function curServer() {
     if (!S.vpn) return null;
@@ -2732,12 +2734,26 @@ function boot() {
     });
     return h + '</div><div class="foot">\u041F\u043E \u0430\u043A\u0442\u0438\u0432\u043D\u044B\u043C \u0441\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u044F\u043C \u043F\u0440\u044F\u043C\u043E \u0441\u0435\u0439\u0447\u0430\u0441: \u044D\u0442\u043E \u043D\u0435 \u0441\u0443\u043C\u043C\u0430\u0440\u043D\u044B\u0439 \u0440\u0430\u0441\u0445\u043E\u0434 \u0437\u0430 \u0434\u0435\u043D\u044C.</div>';
   }
+  function boostLeft() {
+    const b = S.bo || [0, 0];
+    if (!b[1]) return 0;
+    return Math.max(1, Math.ceil((b[1] * 1e3 - Date.now()) / 6e4));
+  }
+  function fmtMin(m) {
+    return m >= 60 ? Math.floor(m / 60) + " \u0447" + (m % 60 ? " " + m % 60 + " \u043C\u0438\u043D" : "") : m + " \u043C\u0438\u043D";
+  }
+  function boostCard() {
+    const b = S.bo || [0, 0, 0, 0, 0], on = b[0], n = (S.d || []).filter((d) => d[3] & 8).length || b[4];
+    const sub = on ? "\u0432\u043A\u043B\u044E\u0447\u0451\u043D \xB7 " + (b[1] ? "\u043E\u0441\u0442\u0430\u043B\u043E\u0441\u044C " + fmtMin(boostLeft()) : "\u043F\u043E\u043A\u0430 \u043D\u0435 \u0432\u044B\u043A\u043B\u044E\u0447\u0438\u0448\u044C") + " \xB7 \u043E\u0441\u0442\u0430\u043B\u044C\u043D\u044B\u043C " + b[2] + "\u2193 / " + b[3] + "\u2191 \u041C\u0431\u0438\u0442/\u0441" : "\u043F\u0440\u0438\u043E\u0440\u0438\u0442\u0435\u0442 \u0442\u0432\u043E\u0438\u043C \u0443\u0441\u0442\u0440\u043E\u0439\u0441\u0442\u0432\u0430\u043C, \u043E\u0441\u0442\u0430\u043B\u044C\u043D\u044B\u043C \u0443\u0440\u0435\u0437\u0430\u0435\u0442\u0441\u044F \u0441\u043A\u043E\u0440\u043E\u0441\u0442\u044C";
+    return '<h3>\u0411\u0443\u0441\u0442</h3><div class="glass grp"><div class="row"><div class="ico bg-' + (on ? "orange" : "gray") + '">' + ic("rocket") + '</div><div class="t"><b>\u0411\u0443\u0441\u0442 \u0438\u043D\u0442\u0435\u0440\u043D\u0435\u0442\u0430</b><i>' + sub + "</i></div>" + sw(on, "bst") + "</div>" + row("laptop", "indigo", "\u041C\u043E\u0438 \u0443\u0441\u0442\u0440\u043E\u0439\u0441\u0442\u0432\u0430", n + " \u0441 \u043F\u0440\u0438\u043E\u0440\u0438\u0442\u0435\u0442\u043E\u043C", chev(), 'data-a="bmine"') + '</div><div class="foot">\u041F\u043E\u043A\u0430 \u0431\u0443\u0441\u0442 \u0432\u043A\u043B\u044E\u0447\u0451\u043D, \u043E\u0441\u0442\u0430\u043B\u044C\u043D\u044B\u0435 \u0443\u0441\u0442\u0440\u043E\u0439\u0441\u0442\u0432\u0430 \u0432 \u043E\u0441\u043D\u043E\u0432\u043D\u043E\u0439 \u0441\u0435\u0442\u0438 \u043F\u043E\u043B\u0443\u0447\u0430\u044E\u0442 ~15% \u043E\u0442 \u0441\u043A\u043E\u0440\u043E\u0441\u0442\u0438, \u0430 \u0442\u044B \u2014 \u0432\u0441\u0451 \u043E\u0441\u0442\u0430\u043B\u044C\u043D\u043E\u0435. \u0412\u044B\u043A\u043B\u044E\u0447\u0430\u0435\u0442\u0441\u044F \u043A\u043D\u043E\u043F\u043A\u043E\u0439 \u0438\u043B\u0438 \u043F\u043E \u0442\u0430\u0439\u043C\u0435\u0440\u0443.</div>';
+  }
   function screenHome() {
     const cs = curServer(), on = S.vpn, on1 = S.d.filter((d) => d[3] & 1).length + (S.co ? 0 : 0);
     const lab = cs ? nodeLabel(cs.name) : null;
     const stale = ago > 600;
     let h = '<div class="lt">\u0420\u043E\u0443\u0442\u0435\u0440</div><div class="sub"><span class="dot ' + (stale ? "mid" : "") + '"></span>g20 \xB7 \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u043E ' + agoTxt + "</div>";
     h += '<div class="glass hero"><div class="top"><div class="shield bg-' + (on ? "blue" : "gray") + '">' + ic(on ? "shieldc" : "shield") + '</div><div style="flex:1;min-width:0"><div class="big">' + (on ? "VPN \u0432\u043A\u043B\u044E\u0447\u0451\u043D" : "VPN \u0432\u044B\u043A\u043B\u044E\u0447\u0435\u043D") + '</div><div class="sm">' + (on ? (S.selTag === "AUTO" ? "\u0410\u0432\u0442\u043E \u2192 " : "") + (lab ? lab[0] + " " + esc(lab[1]) : "") : "\u0432\u0435\u0441\u044C \u0442\u0440\u0430\u0444\u0438\u043A \u043D\u0430\u043F\u0440\u044F\u043C\u0443\u044E") + "</div></div>" + sw(on, "vpn") + '</div><div class="pills"><div class="pill"><b>' + (on1 + (S.co ? 0 : 0)) + '</b><span>\u0443\u0441\u0442\u0440\u043E\u0439\u0441\u0442\u0432 \u043E\u043D\u043B\u0430\u0439\u043D</span></div><div class="pill"><b>' + esc(String(S.up).replace(" days", " \u0434\u043D").replace(" day", " \u0434\u043D")) + '</b><span>\u0430\u043F\u0442\u0430\u0439\u043C</span></div><div class="pill"><b>' + esc(S.ld) + "</b><span>\u043D\u0430\u0433\u0440\u0443\u0437\u043A\u0430 \xB7 " + esc(memTxt(S.m)) + "</span></div></div></div>";
+    h += boostCard();
     h += '<h3>\u0411\u044B\u0441\u0442\u0440\u044B\u0435 \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u044F</h3><div class="btns"><button class="btn" data-a="speed"><div class="ico bg-orange">' + ic("gauge") + '</div>\u0421\u043A\u043E\u0440\u043E\u0441\u0442\u044C</button><button class="btn" data-a="ping"><div class="ico bg-green">' + ic("wave") + '</div>\u041F\u0438\u043D\u0433</button><button class="btn" data-a="sub"><div class="ico bg-blue">' + ic("refresh") + "</div>\u041F\u043E\u0434\u043F\u0438\u0441\u043A\u0430</button></div>";
     h += "<h3>\u0422\u0440\u0430\u0444\u0438\u043A</h3>" + trafficCard();
     h += topCard();
@@ -2865,6 +2881,23 @@ function boot() {
     const di = devIcon(d), b = d[3] & 2, v = d[3] & 4, on = d[3] & 1;
     openSheet('<div class="grab"></div><div class="sh-t">' + esc(devName(d)) + '</div><div class="sh-s">' + ipF(d[1]) + " \xB7 " + devNet(d[1]) + " \xB7 " + (on ? "\u043E\u043D\u043B\u0430\u0439\u043D" : "\u043D\u0435 \u0432 \u0441\u0435\u0442\u0438") + " \xB7 \u2026" + esc(d[2]) + '</div><div class="glass grp" style="box-shadow:none">' + row("ban", "red", "\u0414\u043E\u0441\u0442\u0443\u043F \u0432 \u0438\u043D\u0442\u0435\u0440\u043D\u0435\u0442", b ? "\u0437\u0430\u0431\u043B\u043E\u043A\u0438\u0440\u043E\u0432\u0430\u043D" : "\u0440\u0430\u0437\u0440\u0435\u0448\u0451\u043D", sw(!b, "blk", 'data-i="' + i + '"')) + row("shieldc", "blue", "\u0412\u0435\u0441\u044C \u0442\u0440\u0430\u0444\u0438\u043A \u0447\u0435\u0440\u0435\u0437 VPN", v ? "\u0432\u043A\u043B\u044E\u0447\u0435\u043D\u043E \u0434\u043B\u044F \u044D\u0442\u043E\u0433\u043E \u0443\u0441\u0442\u0440\u043E\u0439\u0441\u0442\u0432\u0430" : "\u043F\u043E \u043E\u0431\u044B\u0447\u043D\u044B\u043C \u043F\u0440\u0430\u0432\u0438\u043B\u0430\u043C", sw(v, "dv", 'data-i="' + i + '"')) + row("pencil", "gray", "\u041F\u0435\u0440\u0435\u0438\u043C\u0435\u043D\u043E\u0432\u0430\u0442\u044C", "", chev(), 'data-a="rn" data-i="' + i + '"') + '</div><div class="sh-b" style="margin-top:14px"><button data-a="close">\u0417\u0430\u043A\u0440\u044B\u0442\u044C</button></div>');
   }
+  function boostSheet() {
+    const b = S.bo || [0, 0, 0, 0, 0], opts = [[30, "30 \u043C\u0438\u043D"], [60, "1 \u0447\u0430\u0441"], [120, "2 \u0447\u0430\u0441\u0430"], [0, "\u041F\u043E\u043A\u0430 \u043D\u0435 \u0432\u044B\u043A\u043B\u044E\u0447\u0443"]];
+    openSheet('<div class="grab"></div><div class="sh-t">\u0412\u043A\u043B\u044E\u0447\u0438\u0442\u044C \u0431\u0443\u0441\u0442</div><div class="sh-s">\u041E\u0441\u0442\u0430\u043B\u044C\u043D\u044B\u043C \u0443\u0441\u0442\u0440\u043E\u0439\u0441\u0442\u0432\u0430\u043C \u043E\u0433\u0440\u0430\u043D\u0438\u0447\u0443 \u0441\u043A\u043E\u0440\u043E\u0441\u0442\u044C \u0434\u043E ' + b[2] + "\u2193 / " + b[3] + '\u2191 \u041C\u0431\u0438\u0442/\u0441, \u0442\u0432\u043E\u0438\u043C \u2014 \u043F\u0440\u0438\u043E\u0440\u0438\u0442\u0435\u0442 \u0438 \u0432\u0441\u0451 \u043E\u0441\u0442\u0430\u043B\u044C\u043D\u043E\u0435</div><div class="seg" style="margin:0 0 14px;flex-wrap:wrap">' + opts.map((o) => '<button data-a="bd" data-v="' + o[0] + '" class="' + (boostMin === o[0] ? "on" : "") + '">' + o[1] + "</button>").join("") + '</div><div class="sh-b"><button data-a="close">\u041E\u0442\u043C\u0435\u043D\u0430</button><button class="p" data-a="bgo">\u0412\u043A\u043B\u044E\u0447\u0438\u0442\u044C</button></div>');
+  }
+  function mineSheet() {
+    if (!mineSel) {
+      mineSel = {};
+      S.d.forEach((d) => {
+        mineSel[d[2]] = !!(d[3] & 8);
+      });
+    }
+    const list = S.d;
+    openSheet('<div class="grab"></div><div class="sh-t">\u041C\u043E\u0438 \u0443\u0441\u0442\u0440\u043E\u0439\u0441\u0442\u0432\u0430</div><div class="sh-s">\u0418\u043C \u0431\u0443\u0441\u0442 \u0434\u0430\u0451\u0442 \u043F\u0440\u0438\u043E\u0440\u0438\u0442\u0435\u0442. \u041E\u0441\u0442\u0430\u043B\u044C\u043D\u044B\u043C \u0441\u043A\u043E\u0440\u043E\u0441\u0442\u044C \u0443\u0440\u0435\u0437\u0430\u0435\u0442\u0441\u044F</div><div class="glass grp" style="box-shadow:none;max-height:46vh;overflow:auto">' + list.map((d, i) => {
+      const di = devIcon(d);
+      return '<div class="row tap" data-a="bm" data-m="' + d[2] + '" style="' + (d[3] & 1 ? "" : "opacity:.6") + '">' + tile(di[0], di[1]) + '<div class="t"><b>' + esc(devName(d)) + "</b><i>" + ipF(d[1]) + (d[3] & 1 ? "" : " \xB7 \u043D\u0435 \u0432 \u0441\u0435\u0442\u0438") + "</i></div>" + sw(mineSel[d[2]], "bm", 'data-m="' + d[2] + '"') + "</div>";
+    }).join("") + '</div><div class="sh-b" style="margin-top:14px"><button data-a="close">\u041E\u0442\u043C\u0435\u043D\u0430</button><button class="p" data-a="bsave">\u0421\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u044C</button></div>');
+  }
   function qrSVG(text) {
     const q = qrcode(0, "M");
     q.addData(text);
@@ -2964,6 +2997,46 @@ function boot() {
       case "rb":
         confirmBox("\u041F\u0435\u0440\u0435\u0437\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u044C \u0440\u043E\u0443\u0442\u0435\u0440?", "\u0418\u043D\u0442\u0435\u0440\u043D\u0435\u0442 \u0438 Wi\u2011Fi \u043F\u0440\u043E\u043F\u0430\u0434\u0443\u0442 \u043F\u0440\u0438\u043C\u0435\u0440\u043D\u043E \u043D\u0430 2 \u043C\u0438\u043D\u0443\u0442\u044B.", "\u041F\u0435\u0440\u0435\u0437\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u044C", { a: "reboot" }, true);
         break;
+      case "bst":
+        hap("medium");
+        if (S.bo && S.bo[0]) send({ a: "bst", v: 0 });
+        else boostSheet();
+        break;
+      case "bd":
+        boostMin = +v;
+        sel();
+        boostSheet();
+        break;
+      case "bgo":
+        closeSheet();
+        send({ a: "bst", v: 1, t: boostMin });
+        break;
+      case "bmine":
+        hap();
+        mineSel = null;
+        mineSheet();
+        break;
+      case "bm": {
+        const m = el.dataset.m;
+        mineSel[m] = !mineSel[m];
+        sel();
+        const row2 = el.classList.contains("row") ? el : el.closest(".row");
+        const s = row2 && row2.querySelector(".sw");
+        if (s) s.classList.toggle("on", mineSel[m]);
+        break;
+      }
+      case "bsave": {
+        const add = [], del = [];
+        S.d.forEach((d) => {
+          const was = !!(d[3] & 8), now = !!mineSel[d[2]];
+          if (now && !was) add.push(d[2]);
+          if (!now && was) del.push(d[2]);
+        });
+        closeSheet();
+        if (!add.length && !del.length) break;
+        send({ a: "bmine", add: add.join(","), del: del.join(",") });
+        break;
+      }
       case "agh":
         hap();
         send({ a: "agh", v: S.ag && S.ag[0] ? 0 : 1 });
@@ -3021,6 +3094,8 @@ function boot() {
   render();
   if (QS.get("sheet") === "dev" && S) devSheet(+QS.get("i") || 0);
   if (QS.get("sheet") === "qr" && QR) qrSheet();
+  if (QS.get("sheet") === "boost" && S) boostSheet();
+  if (QS.get("sheet") === "mine" && S) mineSheet();
   if (QS.get("sheet") === "confirm" && S) confirmBox("\u0412\u044B\u043A\u043B\u044E\u0447\u0438\u0442\u044C VPN?", "\u0412\u0435\u0441\u044C \u0442\u0440\u0430\u0444\u0438\u043A \u043F\u043E\u0439\u0434\u0451\u0442 \u043D\u0430\u043F\u0440\u044F\u043C\u0443\u044E, \u0431\u0435\u0437 \u043E\u0431\u0445\u043E\u0434\u0430 \u0431\u043B\u043E\u043A\u0438\u0440\u043E\u0432\u043E\u043A. \u041F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u0437\u0430\u043A\u0440\u043E\u0435\u0442\u0441\u044F.", "\u0412\u044B\u043A\u043B\u044E\u0447\u0438\u0442\u044C", { a: "vpn", v: 0 }, true);
 }
 try {
